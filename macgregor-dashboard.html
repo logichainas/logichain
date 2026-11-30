@@ -931,8 +931,8 @@ document.getElementById("kpi-po").innerHTML=
 function renderLev(){
   const q=(document.getElementById("levSearch").value||"").toLowerCase();
   const rows=suppliers.filter(s=>!q||s.name.toLowerCase().includes(q)||String(s.num||"").toLowerCase().includes(q)).sort((a,b)=>b.spend-a.spend);
-  document.getElementById("levTable").innerHTML=`<tr><th>Leverandør</th><th>Gruppe</th><th>Rating</th><th>OTD</th><th>Leveringer</th><th>For sent</th><th>Snitt |avvik|</th><th style="text-align:right">Spend</th><th style="text-align:right">Identifisert potensial</th></tr>`+
-    rows.map(s=>`<tr class="click" onclick="levDetail(${s.id})"><td><b>${s.name}</b>${s.num?`<div style="font-size:11px;color:var(--muted)">Lev.nr ${s.num}</div>`:""}</td><td>${s.group}</td><td><span class="pill p${s.rating}">${s.rating}</span></td><td>${s.otd}%</td><td>${s.lines}</td><td>${s.latePct}%</td><td>${String(s.avgAbs).replace(".",",")} dgr</td><td style="text-align:right">${fmt(s.spend)}</td><td style="text-align:right" class="good">${savPer[s.id]>5000?fmt(savPer[s.id])+" kr":"–"} ${savPer[s.id]>5000?`<a class="evlink" onclick="event.stopPropagation();showEvidence('sup',${s.id})">[dok]</a>`:""}</td></tr>`).join("");
+  document.getElementById("levTable").innerHTML=`<tr><th>Leverandør</th><th>Lev.nr</th><th>Rating</th><th>OTD</th><th>Leveringer</th><th>For sent</th><th>Snitt |avvik|</th><th style="text-align:right">Spend</th><th style="text-align:right">Identifisert potensial</th></tr>`+
+    rows.map(s=>`<tr class="click" onclick="levDetail(${s.id})"><td><b>${s.name}</b></td><td style="font-variant-numeric:tabular-nums;letter-spacing:.03em">${s.num||"–"}</td><td><span class="pill p${s.rating}">${s.rating}</span></td><td>${s.otd}%</td><td>${s.lines}</td><td>${s.latePct}%</td><td>${String(s.avgAbs).replace(".",",")} dgr</td><td style="text-align:right">${fmt(s.spend)}</td><td style="text-align:right" class="good">${savPer[s.id]>5000?fmt(savPer[s.id])+" kr":"–"} ${savPer[s.id]>5000?`<a class="evlink" onclick="event.stopPropagation();showEvidence('sup',${s.id})">[dok]</a>`:""}</td></tr>`).join("");
 }
 renderLev();
 window.levDetail=function(id){
