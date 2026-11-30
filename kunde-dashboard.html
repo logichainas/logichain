@@ -202,6 +202,7 @@ rect.clickable:hover{fill:#6db3ff}
 <link rel="stylesheet" href="assets/dash-theme.css?v=12">
 <style>.dept-tag{display:inline-block;margin-left:18px;padding:.32em .8em;border-radius:999px;font-size:.42em;line-height:1.2;vertical-align:middle;position:relative;top:-.12em;background:rgba(255,45,70,.12);border:1px solid rgba(255,45,70,.5);color:#ff7a8a;letter-spacing:.03em;font-weight:700;white-space:nowrap}.dept-tag[hidden]{display:none}@media(max-width:700px){.dept-tag{display:table;margin:10px 0 0;font-size:.5em}}</style>
 <style>.mchip{border:1px solid var(--line,#2a3558);background:transparent;color:var(--text,#e6ecff);border-radius:999px;padding:6px 12px;font:600 12px inherit;cursor:pointer}.mchip.on{background:linear-gradient(90deg,#22d3ee,#a78bfa);color:#050816;border-color:transparent}</style>
+<style>.supno{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.08);color:#9fe8f5;font:600 12px/1 inherit;letter-spacing:.04em;cursor:pointer;text-transform:none}.supno b{font-size:15px;color:#e6fbff;letter-spacing:.06em}.supno span{opacity:.6}.supno:hover{border-color:#22d3ee}.supno[data-ok]::after{content:"✓";color:#3dffb0;margin-left:4px}</style>
 </head>
 <body>
 
@@ -947,7 +948,7 @@ window.levDetail=function(id){
   const lv=lines.filter(l=>l.sup.id===id).sort((x,y)=>y.dev-x.dev).slice(0,8);
   const el=document.getElementById("levDetail");
   el.classList.add("show");
-  el.innerHTML=`<h3 class="sect">${s.name} · <span class="pill p${s.rating}">${s.rating}</span></h3>
+  el.innerHTML=`<h3 class="sect" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${s.name} · <span class="pill p${s.rating}">${s.rating}</span>${s.num?`<button type="button" class="supno" title="Kopier leverandørnummer" onclick="navigator.clipboard&&navigator.clipboard.writeText('${s.num}');this.dataset.ok=1;setTimeout(()=>delete this.dataset.ok,1500)">Lev.nr <b>${s.num}</b> <span>⧉</span></button>`:""}</h3>
   <div class="kpis" style="margin-bottom:12px">
     ${kpi("Spend 2026",fmt(s.spend)+" kr",s.group)}
     ${kpi("OTD",s.otd+"%","i tide av "+s.lines+" leveringer",s.otd>=80?"good":s.otd<50?"bad":"warn")}
