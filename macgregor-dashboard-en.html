@@ -57,6 +57,7 @@ window.__ERRS.push("PROMISE-FEIL: "+(r&&r.message?r.message:String(r))+s);__show
   if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",boot);}else{boot();}
 })();
 </script>
+<script>/* klikk før data er lastet: husk fanen og åpne den når dashboardet er klart */window.goto=window.goto||function(t){window.__pendingTab=t;};</script>
 <script>window.addEventListener("error",function(e){try{var b=document.getElementById("errBanner");if(!b){b=document.createElement("div");b.id="errBanner";b.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#5b1a1a;color:#ffd7d7;font:12px/1.4 monospace;padding:10px 14px;z-index:99999;white-space:pre-wrap";(document.body||document.documentElement).appendChild(b);}b.textContent="JS ERROR: "+(e.message||"unknown")+" (line "+e.lineno+")";}catch(_){}});</script>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
@@ -835,6 +836,7 @@ function goto(t){window.__TAB=t;document.querySelectorAll(".tabs button").forEac
   const h=document.getElementById("hintline");if(h)h.textContent=HINTS[t]||"";
   setCrumbs([["Logichain","goto('forside')"],[TABNAMES[t]||t]]);
   window.scrollTo(0,0);}
+window.goto=goto;
 if(!window.__BOOTED)document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)goto(b.dataset.tab)});
 
 const kpi=(lbl,val,sub,cls="",help="")=>`<div class="kpi"><div class="lbl">${lbl}${help?` <span class="kpi-help" title="${help}">ⓘ</span>`:""}</div><div class="val ${cls}">${val}</div><div class="sub">${sub}</div></div>`;
@@ -1512,6 +1514,8 @@ document.getElementById("faqList").innerHTML=FAQ.map(([q,a])=>`<div class="faq" 
   try{const u=document.querySelector(".updated");if(u&&REAL){const P=window.__PERIOD,f=d=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"});u.textContent="Last updated: "+new Date().toLocaleDateString("en-GB")+" \u00b7 Period: "+(P?f(P.from)+" – "+f(P.to):"–")+" \u00b7 Data source: MacGregor (live data)";}}catch(_){}
   window.goto=goto;window.renderPO=renderPO;window.renderLev=renderLev;
   window.__BOOTED=true;
+  if(window.__pendingTab){const t=window.__pendingTab;window.__pendingTab=null;goto(t);}
+  {const eb=document.getElementById("errBanner");if(eb&&/goto is not defined/.test(eb.textContent))eb.remove();}
   if(window.__loadNotes)window.__loadNotes();
 }
 /* ================= NOTATER (PO Performance) ================= */
